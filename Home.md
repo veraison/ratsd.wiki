@@ -151,3 +151,23 @@ Whereas ratsd does offer a means to proof itself up a boot stack and extend its 
 
 Once a ratsd daemon is started, there can be multiple conceptual layers of computation that execute concurrently.
 That said, any authorized user on the node can run `kexec` (if Linux) to replace the kernel, and measurement of that activity SHOULD be coordinated with a ratsd plugin to provide the relevant measured context to the DPE or TPM before handing over control.
+
+## Using TPM for attestation
+
+We can use the Trusted Platform Module (TPM) to perform attestation. The method for doing this is as follows:
+1. **Provision the TPM**: Ensure you have enabled/configured TPM and generated an Attestation Key (AK).
+2. **Generate a TPM quote**.
+  * We can use the "tpm2_quote" command in Linux to generate it.
+  * TPM generates the quote as a TPM2B_ATTEST/TPMS_ATTEST structure
+  * We can specify the PCRs to measure with this command
+  * The supplied nonce will be the "extraData" in the TPMS_ATTEST structure
+  * https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf
+3. Dispatch the quote to a verifier to validate the integrity of the evidence and confirm the PCR values
+
+We must register a media type for the TPM2B_ATTEST structure to convey the evidence to the verifier.
+
+We could use the TPM event logs along with the TPM quote. In this case, the verifier should replay the log and compute the PCR values from the entries in the log. The computed PCRs must match the ones in the quote.
+
+I am trying to understand how to provision or supply the Attestation Key (AK) to the TPM so that it is linked to the TPM's Endorsement Key while ensuring that it remains private from the evidence collector.
+
+
