@@ -2,4 +2,10 @@ The integrity of RATSd is essential. It's helpful to include build-provenance (s
 
 However, we are still determining how to verify the build-provenance of the artifacts. Presently, we assume that the OS verifies this.
 
-We expect the build attesters to include the user-supplied nonce in their generated evidence. Providing that the evidence they generate is signed and chained back to a Trust Anchor, the adverse effect of an unverified RATSd is minimal.
+We expect the build attesters to include the user-supplied nonce in their generated evidence.
+
+To validate the integrity of RATSd and its signing key, there are two options:
+* Bind RATSd to a security device (such as TPM)
+* Use an attested CSR
+
+We will initially use an attested CSR.
