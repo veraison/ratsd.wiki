@@ -40,11 +40,11 @@ A more complex query could look like:
 }
 ```
 
-Where "attester-selection" acts as [RIM's `attEnvIDs`](https://www.ietf.org/archive/id/draft-ietf-rats-reference-interaction-models-13.html#section-6-2.2.1), selecting the attesters that are to be queried.
+Where the `"attester-selection"` object acts as [RIM's `attEnvIDs`](https://www.ietf.org/archive/id/draft-ietf-rats-reference-interaction-models-13.html#section-6-2.2.1), selecting the "component" attesters that are to be queried.
 
-Each key in the "attester-selection" object represents one selected attester.
+Each key in the `"attester-selection"` object represents one selected component attester.
 
-If the attester plugin accepts custom parameters, these are specified in the corresponding value.
-A special `null` value is used when the attester plugin does not accept parameters.
+If the component attester's plugin accepts custom parameters, these are specified in the corresponding value.
+A special `null` value is used when the plugin does not accept extra parameters over the mandatory `"nonce"`.
 
 
