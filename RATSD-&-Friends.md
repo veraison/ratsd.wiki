@@ -16,11 +16,11 @@ block-beta
         acsr["aCSR Agent"]
         lead["Lead Attester"]:2
     end
-    block:sub:2
-        columns 2
+    block:sub:3
+        columns 3
         A1["SubAttester 1"]
+        space
         An["SubAttester n"]
-        
     end
 
     acsr --> CA
